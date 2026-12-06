@@ -17,7 +17,7 @@ public class PoleBehaviour : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        player = Player.playerref;
+        player = GameObject.Find("Sphere").GetComponent<Player>();
         closestpole = this;
         Collider[] possiblepoles = Physics.OverlapSphere(transform.position, 50, LayerMask.GetMask("Pole"));
         for (int i = 0; i < possiblepoles.Length; i++)

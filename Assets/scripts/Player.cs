@@ -63,6 +63,7 @@ public class Player : MonoBehaviour
     public Transform RLegHandlePosOffset;
     public Transform LeftPedalPos;
     public Transform RightPedalPos;
+    public Transform directionwherecrayonlooks;
     float pedalpower;
     public float pedalspeed;
     public GameObject crosshair;
@@ -192,6 +193,7 @@ public class Player : MonoBehaviour
     bool paused;
     bool gameover;
     bool tutorial;
+    int framecounter;
 
     void Start()
     {
@@ -246,12 +248,16 @@ public class Player : MonoBehaviour
             rb.velocity = Vector3.zero;
             return;
         }
+
+        //if(framecounter++ % 2 ==0) return;
         directionallight.transform.rotation = Quaternion.Euler(directionallight.transform.rotation.eulerAngles + (new Vector3(0,0.002f * rb.velocity.magnitude,0)));
         rb.AddForce(mesh.transform.forward * input, ForceMode.Force);
         wheel2.localRotation = Quaternion.Euler(0,0,wheel2.localRotation.eulerAngles.z - rb.velocity.magnitude);
         wheel1.localRotation = Quaternion.Euler(0,0,wheel1.localRotation.eulerAngles.z - rb.velocity.magnitude);
         if (Input.GetButton("Fire1") && !drifting && isgrounded) pedalpower = Mathf.Lerp(pedalpower,1,0.1f);
         else pedalpower = Mathf.Lerp(pedalpower,0,0.1f);
+        directionwherecrayonlooks.localRotation = Quaternion.Lerp(directionwherecrayonlooks.localRotation,Quaternion.Euler(new Vector3(50f, drifting?rotinput*45f:0, drifting ? -rotinput * 45f : 0)), 0.1f * 25 / 50);
+        directionwherecrayonlooks.localPosition = Vector3.Lerp(directionwherecrayonlooks.localPosition, new Vector3(0 + 0.025f * (drifting? rotinput<0?-1:rotinput>0?1:0: 0), directionwherecrayonlooks.localPosition.y, directionwherecrayonlooks.localPosition.z), 0.1f * 25 / 50);
         pedal1.localRotation = Quaternion.Euler(0, 0, pedal1.localRotation.eulerAngles.z - pedalpower * pedalspeed * rb.velocity.magnitude);
         pedal2.localRotation = Quaternion.Euler(0, 0, pedal2.localRotation.eulerAngles.z - pedalpower * pedalspeed * rb.velocity.magnitude);
         LLegHandlePosOffset.transform.position = LeftPedalPos.transform.position;
@@ -269,14 +275,14 @@ public class Player : MonoBehaviour
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintDriftPos.position, 0.1f);
 
 
-            RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 1f); //CHANGE
+            RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 0.3f); 
             RightLegPos.rotation = Quaternion.Lerp(RightLegPos.rotation, RLegHandlePos.rotation, 0.1f);
             RightHintPos.rotation = Quaternion.Lerp(RightHintPos.rotation, RLegHintHandlePos.rotation, 0.1f);
             RightHintPos.position = Vector3.Lerp(RightHintPos.position, RLegHintHandlePos.position, 0.1f);
         }
         else if (Vector3.SignedAngle(mesh.transform.forward, rb.velocity, mesh.transform.up) < -60 && isgrounded)
         {
-            LeftLegPos.position = Vector3.Lerp(LeftLegPos.position, LLegHandlePos.position, 1); //CHANGE
+            LeftLegPos.position = Vector3.Lerp(LeftLegPos.position, LLegHandlePos.position, 0.3f); 
             LeftLegPos.rotation = Quaternion.Lerp(LeftLegPos.rotation, LLegHandlePos.rotation, 0.1f);
             LeftHintPos.rotation = Quaternion.Lerp(LeftHintPos.rotation, LLegHintHandlePos.rotation, 0.1f);
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintHandlePos.position, 0.1f);
@@ -289,13 +295,13 @@ public class Player : MonoBehaviour
         }
         else
         {
-            LeftLegPos.position = Vector3.Lerp(LeftLegPos.position, LLegHandlePos.position, 1);//CHANGE
+            LeftLegPos.position = Vector3.Lerp(LeftLegPos.position, LLegHandlePos.position, 0.3f);
             LeftLegPos.rotation = Quaternion.Lerp(LeftLegPos.rotation, LLegHandlePos.rotation, 0.1f);
             LeftHintPos.rotation = Quaternion.Lerp(LeftHintPos.rotation, LLegHintHandlePos.rotation, 0.1f);
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintHandlePos.position, 0.1f);
 
 
-            RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 1);//CHANGE
+            RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 0.3f);
             RightLegPos.rotation = Quaternion.Lerp(RightLegPos.rotation, RLegHandlePos.rotation, 0.1f);
             RightHintPos.rotation = Quaternion.Lerp(RightHintPos.rotation, RLegHintHandlePos.rotation, 0.1f);
             RightHintPos.position = Vector3.Lerp(RightHintPos.position, RLegHintHandlePos.position, 0.1f);

@@ -53,7 +53,9 @@ public class ProceduralGeneration : MonoBehaviour
             {
                 GenerateNextThing(3);
                 playerrb.position = transform.position + new Vector3(0, 0, 0);
+                player.transform.position = transform.position + new Vector3(0, 0, 0);
                 playerrb.rotation = Quaternion.Euler(transform.rotation.eulerAngles);
+                player.transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles);
                 player.SetActive(true);
             }
         }
