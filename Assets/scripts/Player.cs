@@ -1,9 +1,11 @@
 using System;
+using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor.Rendering;
 using UnityEngine;
+using Unity.Collections;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
@@ -195,6 +197,20 @@ public class Player : MonoBehaviour
     bool tutorial;
     int framecounter;
 
+    int ColliderInstanceID;
+
+
+    private void Awake()
+    {
+        coll = GetComponent<SphereCollider>();
+        rb = GetComponent<Rigidbody>();
+        coll.hasModifiableContacts = true;
+        coll.providesContacts = true;
+        ColliderInstanceID = coll.GetInstanceID();
+        Physics.ContactModifyEvent += PreventGhostBumps;
+        print("awake called");
+    }
+
     void Start()
     {
         directionallight.transform.rotation = Quaternion.Euler(50, UnityEngine.Random.Range(0,360),0);
@@ -206,8 +222,6 @@ public class Player : MonoBehaviour
         score = 0;
         liner.positionCount = 2;
         liner.enabled = false;
-        coll = GetComponent<SphereCollider>();
-        rb = GetComponent<Rigidbody>();
         playerref = this;
         mesh.transform.parent = parentobject.transform;
         rb.mass = weight;
@@ -1121,5 +1135,25 @@ public class Player : MonoBehaviour
         yield return new WaitForSeconds(1);
         UpdateDeliveryQueue(deliverysys.DecideDelivery(), true);
         tutorial = false;
+    }
+
+    private void PreventGhostBumps(PhysicsScene scene, NativeArray<ModifiableContactPair> contactPairs)
+    {
+        ModifiableContactPair[] AllContactPairs = contactPairs.Where(pair => pair.colliderInstanceID == ColliderInstanceID).ToArray();
+
+        print("got pairs");
+        foreach (ModifiableContactPair pair in AllContactPairs)
+        {
+            for (int i = 0; i < pair.contactCount; i++)
+            {
+                if (pair.GetSeparation(i) > 0)
+                {
+                    //hitsfx.Play();
+                    print("This is where the bug would have happened before");
+                    //pair.SetNormal(i, Vector3.up);
+                    pair.IgnoreContact(i);
+                }
+            }
+        }
     }
 }
