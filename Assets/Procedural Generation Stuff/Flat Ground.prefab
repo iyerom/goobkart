@@ -827,6 +827,8 @@ MonoBehaviour:
   housesprefabs:
   - {fileID: 4978829806526119525, guid: 3e1fc8d234f255b4fa630961477a5a6c, type: 3}
   - {fileID: 4978829806526119525, guid: 435311a8316acbb46933699186ebc2dd, type: 3}
+  - {fileID: 4978829806526119525, guid: d6525362e9fea5545a0b757c1d2e76e5, type: 3}
+  - {fileID: 4978829806526119525, guid: c015a919610c32a4ebefb8ab84bf0e5d, type: 3}
   nonhousesprefabs: []
   obj: {fileID: 0}
   unimportanthouse: 1
@@ -1390,6 +1392,8 @@ MonoBehaviour:
   housesprefabs:
   - {fileID: 4978829806526119525, guid: 45939e711f50d8d4d813e629d017acdf, type: 3}
   - {fileID: 4978829806526119525, guid: 69a4f17d79fa2b44cb415ea2feaf524e, type: 3}
+  - {fileID: 4978829806526119525, guid: 8739448b4fa64c44597b4c203b26712e, type: 3}
+  - {fileID: 4978829806526119525, guid: 7f6c8419d82f2084eb45412296b5aabc, type: 3}
   nonhousesprefabs: []
   obj: {fileID: 0}
   unimportanthouse: 1
@@ -4425,6 +4429,8 @@ MonoBehaviour:
   housesprefabs:
   - {fileID: 4978829806526119525, guid: 45939e711f50d8d4d813e629d017acdf, type: 3}
   - {fileID: 4978829806526119525, guid: 69a4f17d79fa2b44cb415ea2feaf524e, type: 3}
+  - {fileID: 4978829806526119525, guid: 8739448b4fa64c44597b4c203b26712e, type: 3}
+  - {fileID: 4978829806526119525, guid: 7f6c8419d82f2084eb45412296b5aabc, type: 3}
   nonhousesprefabs: []
   obj: {fileID: 0}
   unimportanthouse: 1
@@ -5035,6 +5041,8 @@ MonoBehaviour:
   housesprefabs:
   - {fileID: 4978829806526119525, guid: 3e1fc8d234f255b4fa630961477a5a6c, type: 3}
   - {fileID: 4978829806526119525, guid: 435311a8316acbb46933699186ebc2dd, type: 3}
+  - {fileID: 4978829806526119525, guid: d6525362e9fea5545a0b757c1d2e76e5, type: 3}
+  - {fileID: 4978829806526119525, guid: c015a919610c32a4ebefb8ab84bf0e5d, type: 3}
   nonhousesprefabs: []
   obj: {fileID: 0}
   unimportanthouse: 1
