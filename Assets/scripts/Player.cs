@@ -117,6 +117,10 @@ public class Player : MonoBehaviour
     public ParticleSystem burstparticles1;
     public ParticleSystem burstparticles2;
     public ParticleSystem dustparticles;
+    public ParticleSystem sparkparticles1left;
+    public ParticleSystem sparkparticles1right;
+    public ParticleSystem sparkparticles2left;
+    public ParticleSystem sparkparticles2right;
     public AudioSource skid;
     public AudioSource windres;
     public AudioSource wheelsound;
@@ -288,6 +292,22 @@ public class Player : MonoBehaviour
             LeftHintPos.rotation = Quaternion.Lerp(LeftHintPos.rotation, LLegHintDriftPos.rotation, 0.1f);
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintDriftPos.position, 0.1f);
 
+            if (Vector3.Distance(LeftLegPos.position, LLegDriftPos.position) < 0.1f && isgrounded) {
+
+                sparkparticles2left.gameObject.SetActive(true);
+                sparkparticles1left.Play();
+                sparkparticles1right.Stop();
+                sparkparticles2left.Play();
+                sparkparticles2right.Stop();
+            }
+            else
+            {
+
+                sparkparticles1left.Stop();
+                sparkparticles1right.Stop();
+                sparkparticles2left.Stop();
+                sparkparticles2right.Stop();
+            }
 
             RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 0.3f); 
             RightLegPos.rotation = Quaternion.Lerp(RightLegPos.rotation, RLegHandlePos.rotation, 0.1f);
@@ -302,6 +322,23 @@ public class Player : MonoBehaviour
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintHandlePos.position, 0.1f);
 
 
+            if (Vector3.Distance(RightLegPos.position, RLegDriftPos.position) < 0.1f && isgrounded)
+            {
+                sparkparticles2right.gameObject.SetActive(true);
+                sparkparticles1left.Stop();
+                sparkparticles1right.Play();
+                sparkparticles2left.Stop();
+                sparkparticles2right.Play();
+            }
+            else
+            {
+
+                sparkparticles1left.Stop();
+                sparkparticles1right.Stop();
+                sparkparticles2left.Stop();
+                sparkparticles2right.Stop();
+            }
+
             RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegDriftPos.position, 0.1f);
             RightLegPos.rotation = Quaternion.Lerp(RightLegPos.rotation, RLegDriftPos.rotation, 0.1f);
             RightHintPos.rotation = Quaternion.Lerp(RightHintPos.rotation, RLegHintDriftPos.rotation, 0.1f);
@@ -314,6 +351,12 @@ public class Player : MonoBehaviour
             LeftHintPos.rotation = Quaternion.Lerp(LeftHintPos.rotation, LLegHintHandlePos.rotation, 0.1f);
             LeftHintPos.position = Vector3.Lerp(LeftHintPos.position, LLegHintHandlePos.position, 0.1f);
 
+            sparkparticles1left.Stop();
+            sparkparticles1right.Stop();
+            sparkparticles2left.gameObject.SetActive(false);
+            sparkparticles2right.gameObject.SetActive(false);
+            sparkparticles2left.Stop();
+            sparkparticles2right.Stop();
 
             RightLegPos.position = Vector3.Lerp(RightLegPos.position, RLegHandlePos.position, 0.3f);
             RightLegPos.rotation = Quaternion.Lerp(RightLegPos.rotation, RLegHandlePos.rotation, 0.1f);
