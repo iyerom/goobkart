@@ -32,6 +32,7 @@ public class DeliverySystem : MonoBehaviour
         deliveryroad.GetComponent<GeneratedRoad>().houses[housenumber].GetComponent<HouseScript>().YellowDelivery.SetActive(true);
         Player.DeliveryRequest req;
         req.road = deliveryroad.GetComponent<GeneratedRoad>();
+        req.housenumber = housenumber;
         req.house = deliveryroad.GetComponent<GeneratedRoad>().houses[housenumber];
         req.starttime = Time.time;
 
@@ -54,6 +55,7 @@ public class DeliverySystem : MonoBehaviour
         Player.DeliveryRequest nullreq;
         nullreq.house = null;
         nullreq.road = null;
+        nullreq.housenumber = 0;
         nullreq.starttime = 0;
         nullreq.timelimit = 0;
         nullreq.distlimit = 0;

@@ -49,6 +49,18 @@ public class Player : MonoBehaviour
     public Transform pedal2;
     public Transform frontthing;
     public Transform cyclemain;
+
+
+    [Header("Hands")]
+    public Transform LHandPos;
+    public Transform LHandHandlePos;
+    public Transform LHandThrowPos;
+    public Transform RHandPos;
+    public Transform RHandHandlePos;
+    public Transform RHandThrowPos;
+    public Transform BoxForThrowPos;
+
+    [Header("Legs")]
     public Transform LLegHandlePos;
     public Transform LLegHintHandlePos;
     public Transform LLegDriftPos;
@@ -65,6 +77,8 @@ public class Player : MonoBehaviour
     public Transform RLegHandlePosOffset;
     public Transform LeftPedalPos;
     public Transform RightPedalPos;
+
+
     public Transform directionwherecrayonlooks;
     float pedalpower;
     public float pedalspeed;
@@ -178,6 +192,7 @@ public class Player : MonoBehaviour
     public struct DeliveryRequest
     {
         public GeneratedRoad road;
+        public int housenumber;
         public GameObject house;
         public float starttime;
         public int timelimit;
@@ -364,6 +379,43 @@ public class Player : MonoBehaviour
             RightHintPos.position = Vector3.Lerp(RightHintPos.position, RLegHintHandlePos.position, 0.1f);
         }
 
+        RHandThrowPos.localPosition = new Vector3(-(Vector3.SignedAngle(mesh.transform.forward, rb.velocity, mesh.transform.up))/5000f, -rb.velocity.y/500f,0);
+        LHandThrowPos.localPosition = new Vector3(-(Vector3.SignedAngle(mesh.transform.forward, rb.velocity, mesh.transform.up))/5000f, -rb.velocity.y/500f,0);
+
+        if (deliveriesqueue[0].road != null)
+        {
+            if (currentdeliveryhouse.transform.localRotation.eulerAngles.y > 170f)
+            {
+                RHandPos.position = Vector3.Lerp(RHandPos.position, RHandThrowPos.position, 0.3f);
+                RHandPos.rotation = Quaternion.Lerp(RHandPos.rotation, RHandThrowPos.rotation, 0.1f);
+                BoxForThrowPos.transform.position = Vector3.Lerp(BoxForThrowPos.transform.position, RHandThrowPos.position + new Vector3(0, 0.15f + 0.05f * Mathf.Sin(Time.time * 2), 0), 0.1f + difficulty * 0.1f);
+                BoxForThrowPos.rotation = Quaternion.Euler(new Vector3(0, Time.time * 360 * difficulty/2f, 0));
+                BoxForThrowPos.transform.localScale = Vector3.Lerp(BoxForThrowPos.transform.localScale, new Vector3(0.03f, 0.03f, 0.03f), 0.1f + difficulty * 0.1f);
+                LHandPos.position = Vector3.Lerp(LHandPos.position, LHandHandlePos.position, 0.3f);
+                LHandPos.rotation = Quaternion.Lerp(LHandPos.rotation, LHandHandlePos.rotation, 0.1f);
+            }
+            else
+            {
+                LHandPos.position = Vector3.Lerp(LHandPos.position, LHandThrowPos.position, 0.3f);
+                LHandPos.rotation = Quaternion.Lerp(LHandPos.rotation, LHandThrowPos.rotation, 0.1f);
+                BoxForThrowPos.transform.position = Vector3.Lerp(BoxForThrowPos.transform.position, LHandThrowPos.position + new Vector3(0, 0.15f + 0.05f * Mathf.Sin(Time.time * 2), 0), 0.1f + difficulty * 0.1f);
+                BoxForThrowPos.rotation = Quaternion.Euler(new Vector3(0, Time.time * 360 * difficulty / 2f, 0));
+                BoxForThrowPos.transform.localScale = Vector3.Lerp(BoxForThrowPos.transform.localScale, new Vector3(0.03f, 0.03f, 0.03f), 0.1f + difficulty * 0.1f);
+                RHandPos.position = Vector3.Lerp(RHandPos.position, RHandHandlePos.position, 0.3f);
+                RHandPos.rotation = Quaternion.Lerp(RHandPos.rotation, RHandHandlePos.rotation, 0.1f);
+            }
+        }
+        else
+        {
+            RHandPos.position = Vector3.Lerp(RHandPos.position, RHandHandlePos.position, 0.3f);
+            RHandPos.rotation = Quaternion.Lerp(RHandPos.rotation, RHandHandlePos.rotation, 0.1f);
+            BoxForThrowPos.transform.localPosition = new Vector3(0, 0.04f, -0.015f);
+            BoxForThrowPos.transform.localScale = new Vector3(0,0,0);
+            LHandPos.position = Vector3.Lerp(LHandPos.position, LHandHandlePos.position, 0.3f);
+            LHandPos.rotation = Quaternion.Lerp(LHandPos.rotation, LHandHandlePos.rotation, 0.1f);
+        }
+
+
         difficulty = Mathf.Clamp(difficulty + 0.0001f,1,3);
         spe = difficulty * 10;
  
@@ -483,7 +535,7 @@ public class Player : MonoBehaviour
             campos2.transform.localRotation = Quaternion.Euler(campos2.transform.localRotation.eulerAngles + (MainMenu.sensitivity + 0.1f) * 2 * new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0));
             campos3.transform.localRotation = Quaternion.Euler(campos2.transform.localRotation.eulerAngles + (MainMenu.sensitivity + 0.1f) * 2 * new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0));
             speedlines.gameObject.SetActive(false);
-            maincamera.GetComponent<Camera>().fieldOfView = Mathf.Lerp(maincamera.GetComponent<Camera>().fieldOfView, 100, 0.05f * 250 * Time.deltaTime);
+            maincamera.GetComponent<Camera>().fieldOfView = Mathf.Lerp(maincamera.GetComponent<Camera>().fieldOfView, 100 + shootstrength , 0.5f * 250 * Time.deltaTime);
             windres.volume = 0;
             wheelsound.volume = 0;
         }
@@ -640,6 +692,7 @@ public class Player : MonoBehaviour
             crosshair.SetActive(false);
             Time.timeScale = 1;
             shootstrengthincreasing = false;
+            shootstrength = 0;
             strengthscrollbar.gameObject.SetActive(false);
             strengthbarempty.gameObject.SetActive(false);
         }
@@ -664,6 +717,9 @@ public class Player : MonoBehaviour
             latestdelivery = Instantiate(delivery, mesh.transform.position + new Vector3(0,0,0), Quaternion.Euler(Vector3.zero), spawnedparent);
             latestdeliveryrb = latestdelivery.GetComponent<Rigidbody>();
             latestdeliveryrb.velocity = maincamera.transform.forward * shootspeed * shootstrength;
+            shootstrength = 0;
+            BoxForThrowPos.transform.localPosition = new Vector3(0, 0.04f, -0.015f);
+            BoxForThrowPos.transform.localScale = new Vector3(0, 0, 0);
             aimmode = false;
             deliverycam = 1;
             skid.Pause();
@@ -984,6 +1040,7 @@ public class Player : MonoBehaviour
         DeliveryRequest nullreq;
         nullreq.house = null;
         nullreq.road = null;
+        nullreq.housenumber = 0;
         nullreq.starttime = 0;
         nullreq.timelimit = 0;
         nullreq.distlimit = 0;
