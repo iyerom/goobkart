@@ -49376,7 +49376,7 @@ MonoBehaviour:
   mousecam: {fileID: 0}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 303168
+    m_Bits: 41024
   wheel1: {fileID: 952425540}
   wheel2: {fileID: 1160284386}
   pedal1: {fileID: 1195556099}
@@ -49499,7 +49499,7 @@ MonoBehaviour:
   EverythingMover: {fileID: 1420267240}
   spawnedparent: {fileID: 1856849850}
   crayonoutline: {fileID: 11400000, guid: 6ef8ae3c7ae78744c81a9b331d782732, type: 2}
-  difficulty: 1.5
+  difficulty: 3
   hitsfx: {fileID: 784190815}
   latestroad: {fileID: 0}
   latestdelivery: {fileID: 0}

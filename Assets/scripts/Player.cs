@@ -14,6 +14,10 @@ using LineworkLite.FreeOutline;
 
 public class Player : MonoBehaviour
 {
+
+    public float difficulty;
+
+
     [Header("Kart Stats")]
     public float spe = 10; //forward speed (10 is default)
     public float eps = -5; //reverse speed (-5 is default)
@@ -160,7 +164,6 @@ public class Player : MonoBehaviour
     public FreeOutlineSettings crayonoutline;
 
     public static int score;
-    public float difficulty;
     int stars;
     int multiplier;
 
@@ -498,7 +501,6 @@ public class Player : MonoBehaviour
         //mousecam.transform.position = mesh.transform.position;
         if (rb.velocity.magnitude > 0.1f) fakecam.transform.rotation = Quaternion.LookRotation(rb.velocity);// + new Vector3(0, input * 20f, 0);
         if (rb.velocity.magnitude > 0.1f) fakecam.transform.rotation = Quaternion.Euler(0, fakecam.transform.rotation.eulerAngles.y + driftdir * 45, 0);// + new Vector3(0, input * 20f, 0);
-        cam.transform.rotation = Quaternion.Euler( Quaternion.Lerp(cam.transform.rotation, fakecam.transform.rotation, 0.05f).eulerAngles + (!aimmode && (deliverycam == 0)?new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0): Vector3.zero));
         //mousecam.transform.rotation = Quaternion.Euler(mousecam.transform.rotation.eulerAngles + new Vector3(0, Input.GetAxis("Mouse X"), 0));
         if (latestroad != null) minimapcamhinge.rotation = Quaternion.Lerp(minimapcamhinge.rotation, latestroad.transform.rotation, 0.05f * 250 * Time.deltaTime);
         minimapcamhinge.position = mesh.transform.position;
@@ -506,6 +508,7 @@ public class Player : MonoBehaviour
         {
             crayonoutline.Outlines[0].width = Mathf.Lerp(crayonoutline.Outlines[0].width, 2f, 0.05f * 250 * Time.deltaTime);
             //maincamera.transform.position += new Vector3(0, UnityEngine.Random.Range(-0.0002f, 0.0002f) * rb.velocity.magnitude, 0);
+            cam.transform.rotation = Quaternion.Euler(Quaternion.Lerp(cam.transform.rotation, fakecam.transform.rotation, 0.05f).eulerAngles + (!aimmode && (deliverycam == 0) ? new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0) : Vector3.zero));
             maincamera.transform.position = Vector3.Lerp(maincamera.transform.position, campos1.transform.position, 0.05f * 250 * Time.deltaTime);
             maincamera.transform.rotation = Quaternion.Lerp(maincamera.transform.rotation, campos1.transform.rotation, 0.05f * 250 * Time.deltaTime);
             campos1.transform.localRotation = Quaternion.Lerp(campos1.transform.localRotation, Quaternion.Euler(new Vector3(33.27f, 0, (drifting?2f:0) * (rb.velocity.magnitude/5) * rotinput )), 0.1f * 25 * Time.deltaTime);
@@ -578,9 +581,6 @@ public class Player : MonoBehaviour
                 }
 
             }
-            maincamera.transform.position = Vector3.Lerp(maincamera.transform.position, camposdelivery.transform.position, 0.05f * 250 * Time.deltaTime);
-            maincamera.transform.rotation = Quaternion.Lerp(maincamera.transform.rotation, camposdelivery.transform.rotation, 0.05f * 250 * Time.deltaTime);
-            maincamera.GetComponent<Camera>().fieldOfView = Mathf.Lerp(maincamera.GetComponent<Camera>().fieldOfView, 100, 0.05f * 250 * Time.deltaTime);
         }
     }
 
@@ -607,6 +607,9 @@ public class Player : MonoBehaviour
 
         if (deliverycam != 0)
         {
+            maincamera.transform.position = Vector3.Lerp(maincamera.transform.position, camposdelivery.transform.position, 0.05f * 250 * Time.deltaTime);
+            maincamera.transform.rotation = Quaternion.Lerp(maincamera.transform.rotation, camposdelivery.transform.rotation, 0.05f * 250 * Time.deltaTime);
+            maincamera.GetComponent<Camera>().fieldOfView = Mathf.Lerp(maincamera.GetComponent<Camera>().fieldOfView, 100, 0.05f * 250 * Time.deltaTime);
             return;
         }
 
