@@ -49353,6 +49353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e17602fd7b8494aa35de570f5fda3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  difficulty: 1.5
   spe: 12
   eps: -12
   rotspeed: 20
@@ -49490,6 +49491,15 @@ MonoBehaviour:
   gameovertextright: {fileID: 277914372}
   gameovertextscoredisplay: {fileID: 892085075}
   CRAYON: {fileID: 1551261978}
+  musics:
+  - {fileID: 8300000, guid: 7217565968cede446981750644ce8366, type: 3}
+  - {fileID: 8300000, guid: 2ab8d104dab2e814f8b4d2a3fceeb261, type: 3}
+  - {fileID: 8300000, guid: 325a770d70541ec4889ba26ee58f5d57, type: 3}
+  - {fileID: 8300000, guid: 02ab65885e863344bbe4b62374990f6f, type: 3}
+  - {fileID: 8300000, guid: ab702470532e5bd42bdaee3e59624498, type: 3}
+  - {fileID: 8300000, guid: 89c215452b3b70a4fa8a2381f81ea8b8, type: 3}
+  - {fileID: 8300000, guid: 1e2f6130d6f8cb448a37767930fae682, type: 3}
+  - {fileID: 8300000, guid: 568e9833883922944ba7f5bbcef5b749, type: 3}
   controlstext1: {fileID: 1521785527}
   controlstext2: {fileID: 109480358}
   controlstext3: {fileID: 1726995625}
@@ -49499,7 +49509,6 @@ MonoBehaviour:
   EverythingMover: {fileID: 1420267240}
   spawnedparent: {fileID: 1856849850}
   crayonoutline: {fileID: 11400000, guid: 6ef8ae3c7ae78744c81a9b331d782732, type: 2}
-  difficulty: 3
   hitsfx: {fileID: 784190815}
   latestroad: {fileID: 0}
   latestdelivery: {fileID: 0}

@@ -153,6 +153,7 @@ public class Player : MonoBehaviour
     public Text gameovertextright;
     public Text gameovertextscoredisplay;
     public AudioSource CRAYON;
+    public AudioClip[] musics;
     public Text controlstext1;
     public Text controlstext2;
     public Text controlstext3;
@@ -240,6 +241,7 @@ public class Player : MonoBehaviour
         stars = 5;
         multiplier = 1;
         pausenewdeliveries = false;
+        StartCoroutine(MusicPlaylist());
         //difficulty = 1;
         score = 0;
         liner.positionCount = 2;
@@ -1257,6 +1259,16 @@ public class Player : MonoBehaviour
                     pair.IgnoreContact(i);
                 }
             }
+        }
+    }
+
+    IEnumerator MusicPlaylist()
+    {
+        while (true)
+        {
+            CRAYON.clip = musics[UnityEngine.Random.Range(0, musics.Length)];
+            CRAYON.Play();
+            yield return new WaitForSecondsRealtime(CRAYON.clip.length);
         }
     }
 }
