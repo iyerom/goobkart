@@ -165,7 +165,7 @@ public class Player : MonoBehaviour
 
     public static int score;
     int stars;
-    int multiplier;
+    float multiplier;
 
     public static Player playerref;
     SphereCollider coll;
@@ -787,8 +787,10 @@ public class Player : MonoBehaviour
         {
 
             StartCoroutine("AddScore");
-            multiplier++;
-            if (multiplier > Stats.statcount[1]) Stats.statcount[1] = multiplier;
+            multiplier+= 0.1f;
+            if (multiplier % 1 < 0.05f) multipliertext.transform.DOLocalJump(multipliertext.transform.localPosition, 5,1,0.3f);
+            multipliertext2.transform.DOLocalJump(multipliertext2.transform.localPosition, 5, 1, 0.3f);
+            if (multiplier > Stats.statcount[1]) Stats.statcount[1] = (int)multiplier;
             if (stars < 5 && multiplier % 5 == 0)
             {
                 stars++;
@@ -814,7 +816,7 @@ public class Player : MonoBehaviour
             {
                 StartCoroutine(endrun());
             }
-            multiplier = 1;
+            multiplier = Mathf.Floor(multiplier);
             for (int i = 0; i < 5; i++)
             {
                 if (stars > i)
@@ -827,10 +829,10 @@ public class Player : MonoBehaviour
                 }
             }
         }
-        multipliertext.text = multiplier + "x";
-        multipliertext.fontSize = 42.4f + multiplier;
-        multipliertext2.text = multiplier + "x";
-        multipliertext2.fontSize = 42.4f + multiplier;
+        multipliertext.text = (int)Mathf.Floor(multiplier)+"";
+        //multipliertext.fontSize = 42.4f + multiplier;
+        multipliertext2.text = (int)Mathf.Floor((multiplier * 10) % 10) + "";
+        //multipliertext2.fontSize = 42.4f + multiplier;
         scoretext.text = score.ToString();
         starstext.text = "";
     }
@@ -870,7 +872,7 @@ public class Player : MonoBehaviour
     IEnumerator AddScore()
     {
         //base score
-        SpawnScore("Delivery",100 * multiplier);
+        SpawnScore("Delivery",(int)(100 * multiplier));
         Stats.statcount[0]++;
         Stats.statcount[2]++;
 
@@ -878,7 +880,7 @@ public class Player : MonoBehaviour
         if (lastwasmidair)
         {
             yield return new WaitForSeconds(0.1f);
-            SpawnScore("Mid-Air",30 * multiplier);
+            SpawnScore("Mid-Air", (int)(30 * multiplier));
             Stats.statcount[3]++;
             Stats.statcount[2]++;
         }
@@ -888,7 +890,7 @@ public class Player : MonoBehaviour
         if (float.Parse(linelengthtext.text) > 45f)
         {
             yield return new WaitForSeconds(0.1f);
-            SpawnScore("By A Hair", 50 * multiplier);
+            SpawnScore("By A Hair", (int)(50 * multiplier));
             Stats.statcount[6]++;
             Stats.statcount[2]++;
         }
@@ -897,7 +899,7 @@ public class Player : MonoBehaviour
         if (float.Parse(linelengthtext.text) < 5.1f)
         {
             yield return new WaitForSeconds(0.1f);
-            SpawnScore("Crazy Precision", 80 * multiplier);
+            SpawnScore("Crazy Precision", (int)(80 * multiplier));
             Stats.statcount[4]++;
             Stats.statcount[2]++;
         }
@@ -906,7 +908,7 @@ public class Player : MonoBehaviour
         if (lastwassniped)
         {
             yield return new WaitForSeconds(0.1f);
-            SpawnScore("Sniped", 50 * multiplier);
+            SpawnScore("Sniped", (int)(50 * multiplier));
             Stats.statcount[5]++;
             Stats.statcount[2]++;
         }
@@ -914,7 +916,7 @@ public class Player : MonoBehaviour
         if (lastdeliverytime < 1f)
         {
             yield return new WaitForSeconds(0.1f);
-            SpawnScore("Less Than A Sec", 70 * multiplier);
+            SpawnScore("Less Than A Sec", (int)(70 * multiplier));
             Stats.statcount[7]++;
             Stats.statcount[2]++;
         }
