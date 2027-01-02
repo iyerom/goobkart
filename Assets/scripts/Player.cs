@@ -117,6 +117,7 @@ public class Player : MonoBehaviour
     public Transform canvastrans;
 	public Transform everythinginsidecnavas;
     Vector3 canvastransogpositoin;
+    public Transform closestscoreposition;
     public Transform scorenewposition;
     public Transform scoresecondposition;
     public Transform scorehiddenposition;
@@ -882,7 +883,7 @@ public class Player : MonoBehaviour
         //midair check
         if (lastwasmidair)
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Mid-Air",30 * multiplier);
             Stats.statcount[3]++;
             Stats.statcount[2]++;
@@ -892,7 +893,7 @@ public class Player : MonoBehaviour
         //by a hair check
         if (float.Parse(linelengthtext.text) > 45f)
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("By A Hair", 50 * multiplier);
             Stats.statcount[6]++;
             Stats.statcount[2]++;
@@ -901,7 +902,7 @@ public class Player : MonoBehaviour
         //microscopic precision check
         if (float.Parse(linelengthtext.text) < 5.1f)
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Crazy Precision", 80 * multiplier);
             Stats.statcount[4]++;
             Stats.statcount[2]++;
@@ -910,7 +911,7 @@ public class Player : MonoBehaviour
         //snipe check
         if (lastwassniped)
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Sniped", 50 * multiplier);
             Stats.statcount[5]++;
             Stats.statcount[2]++;
@@ -918,7 +919,7 @@ public class Player : MonoBehaviour
         //less than a sec check
         if (lastdeliverytime < 1f)
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Less Than A Sec", 70 * multiplier);
             Stats.statcount[7]++;
             Stats.statcount[2]++;
@@ -927,21 +928,21 @@ public class Player : MonoBehaviour
         //funny number check
         if ((linelengthtext.text) == "6.9")
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Funny Number", 690);
             Stats.statcount[8]++;
             Stats.statcount[2]++;
         }
         if ((linelengthtext.text) == "42.0")
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Funny Number", 420);
             Stats.statcount[8]++;
             Stats.statcount[2]++;
         }
         if (linelengthtext.text == "6.7")
         {
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.5f);
             SpawnScore("Funny Number", 670);
             Stats.statcount[8]++;
             Stats.statcount[2]++;
@@ -974,15 +975,23 @@ public class Player : MonoBehaviour
 
     void SpawnScore(String s,int n)
     {
-        GameObject mainscore = Instantiate(newscoreaddedtemplate, scorenewposition.position + (newscoreaddings.Count * (scoresecondposition.position-scorenewposition.position)) + (scorehiddenposition.position - scorenewposition.position),Quaternion.Euler(Vector3.zero),everythinginsidecnavas);
+        GameObject mainscore = Instantiate(newscoreaddedtemplate, closestscoreposition.position ,Quaternion.Euler(Vector3.zero),everythinginsidecnavas);
         ScoreThing mainscorething = mainscore.GetComponent<ScoreThing>();
         newscoreaddings.Add(mainscorething);
+        StartCoroutine(NewScoreAdded(mainscore));
         mainscorething.number = n;
         mainscorething.category = s;
         mainscorething.text.text = mainscorething.category + " +" + mainscorething.number;
-        mainscore.transform.DOMoveX(scorenewposition.position.x, 0.5f).SetEase(Ease.OutCubic);
         successjingle.Play();
         successjingle.pitch += 0.1f;
+    }
+
+    public IEnumerator NewScoreAdded(GameObject mainscore)
+    {
+        yield return new WaitForSeconds(0.5f);
+        mainscore.transform.DOMove(scorenewposition.position + ((newscoreaddings.Count-1) * (scoresecondposition.position - scorenewposition.position)) + (scorehiddenposition.position - scorenewposition.position), 0.5f).SetEase(Ease.OutCubic);
+        yield return new WaitForSeconds(0.1f);
+        mainscore.transform.DOMoveX(scorenewposition.position.x, 0.5f).SetEase(Ease.OutCubic);
     }
 
     void UpdateDeliveryQueue(DeliveryRequest req, bool enqueue)
