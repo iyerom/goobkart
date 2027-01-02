@@ -44,6 +44,7 @@ public class Player : MonoBehaviour
     public GameObject campos1;
     public GameObject campos2;
     public GameObject campos3;
+    public int lastcampos;
     public GameObject camposdelivery;
     public GameObject mousecam; //camera that moves based on mouse movement
     public LayerMask groundLayer;
@@ -536,6 +537,7 @@ public class Player : MonoBehaviour
         {
             crayonoutline.Outlines[0].width = Mathf.Lerp(crayonoutline.Outlines[0].width, 0.65f, 0.5f * 250 * Time.deltaTime);
             maincamera.transform.position = Vector3.Lerp(maincamera.transform.position, (campos2.transform.localRotation.eulerAngles.y > 180 ? campos2 : campos3).transform.position, 1 - Mathf.Exp(0.69315f * (-Time.deltaTime / 0.01f)));
+            lastcampos = campos2.transform.localRotation.eulerAngles.y > 180 ? 2 : 3;
             maincamera.transform.rotation = Quaternion.Lerp(maincamera.transform.rotation, (campos2.transform.localRotation.eulerAngles.y > 180 ? campos2 : campos3).transform.rotation, 1 - Mathf.Exp(0.69315f * (-Time.deltaTime / 0.01f)));
             campos2.transform.localRotation = Quaternion.Euler(campos2.transform.localRotation.eulerAngles + (MainMenu.sensitivity + 0.1f) * 2 * new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0));
             campos3.transform.localRotation = Quaternion.Euler(campos2.transform.localRotation.eulerAngles + (MainMenu.sensitivity + 0.1f) * 2 * new Vector3(-Input.GetAxis("Mouse Y"), Input.GetAxis("Mouse X"), 0));
@@ -548,11 +550,12 @@ public class Player : MonoBehaviour
         {
             if (deliverycam == 1)
             {
-                camposdelivery.transform.position = latestdelivery.transform.position + (transform.position - latestdelivery.transform.position).normalized * deliverycamoffset;
+                camposdelivery.transform.position = latestdelivery.transform.position + ((lastcampos == 2? campos2.transform.position : campos3.transform.position)- latestdelivery.transform.position).normalized * deliverycamoffset;
                 camposdelivery.transform.LookAt(latestdelivery.transform.position);
 
                 if (latestdeliveryrb.velocity.magnitude < 0.1f)
                 {
+                    //latestdelivery.transform.GetChild(1).GetComponent<ParticleSystem>().Play();
                     StartCoroutine("resultcam");
                     StopCoroutine("deliverycamtimeout");
                 }
@@ -719,7 +722,7 @@ public class Player : MonoBehaviour
         if (aimmode && shootstrengthincreasing && Input.GetButtonUp("Shoot"))
         {
             shootstrengthincreasing = false;
-            latestdelivery = Instantiate(delivery, cam.transform.position + new Vector3(0,0,0), Quaternion.Euler(Vector3.zero), spawnedparent);
+            latestdelivery = Instantiate(delivery, maincamera.transform.position + maincamera.transform.forward, Quaternion.Euler(Vector3.zero), spawnedparent);
             latestdeliveryrb = latestdelivery.GetComponent<Rigidbody>();
             latestdeliveryrb.velocity = maincamera.transform.forward * shootspeed * shootstrength;
             shootstrength = 0;
@@ -1162,7 +1165,9 @@ public class Player : MonoBehaviour
             linepoint0.position = (currentdeliveryhouse.GetComponent<HouseScript>().YellowDelivery.transform.position + latestdelivery.transform.position) / 2f;
             linepoint1.position = (currentdeliveryhouse.GetComponent<HouseScript>().YellowDelivery.transform.position + latestdelivery.transform.position) / 2f;
             linelengthcanvas.transform.position = (currentdeliveryhouse.GetComponent<HouseScript>().YellowDelivery.transform.position + latestdelivery.transform.position) / 2f;
-            yield return new WaitForSeconds(1/difficulty);
+            yield return new WaitForSeconds(1 / difficulty);
+
+            latestdelivery.transform.GetChild(1).GetComponent<ParticleSystem>().Play();
         }
         trail1.emitting = false;
         trail2.emitting = false;
